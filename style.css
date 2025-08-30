@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+audio {
+    display: none;
+}
+
+body>.background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    filter: brightness(40%);
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+
+}
+
+.restart {
+    position: absolute;
+    top: 14px;
+    right: 45px;
+    width: 40px;
+    filter: invert(100%);
+    z-index: 4;
+}
+
+.turn {
+    position: absolute;
+    top: 14px;
+    left: 45px;
+    color: white;
+
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.turn>span {
+    font-size: 25px;
+    text-decoration: underline;
+}
+
+.turn>h1 {
+    font-size: 40px;
+}
+
+.start {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+
+}
+
+.start>span {
+    padding: 19px;
+    border-radius: 29px;
+    font-size: 45px;
+    color: white;
+    background-color: grey;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+}
+.over {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    flex-direction: column;
+    row-gap: 50px;
+
+}
+
+.over>h1 {
+    padding: 19px;
+    border-radius: 29px;
+    font-size: 45px;
+    color: white;
+    background-color: grey;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+}
+.over>span {
+    padding: 19px;
+    border-radius: 29px;
+    font-size: 45px;
+    color: white;
+    background-color: grey;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+}
+
+.score {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+
+    display: flex;
+
+}
+.score img {
+    width: 530px;
+
+    
+}
+.score> .s1{
+    font-size: 38px;
+    position: relative;
+    top: 0;
+    left: 226px;
+    font-weight: 700;
+}
+.score> .s2 {
+    font-size: 40px;
+    position: relative;
+    top: 2px;
+    right: 245px;
+    font-weight: 700;
+    
+}
+
+.score > .p1{
+    font-size: 38px;
+    position: relative;
+    top: 0;
+    left: 134px;
+    font-weight: 700;
+
+}
+.score > .p2 {
+    font-size: 38px;
+    position: relative;
+    top: 0;
+    right: 98px;
+    font-weight: 700;
+
+}
+
+.main {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.main .grid {
+    display: grid;
+    width: 300px;
+    height: 300px;
+    background-image: url(data/grid.png);
+    background-position: center;
+    background-size: cover;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: 25px;
+
+}
+
+.grid>span {
+    color: rgb(196, 71, 71);
+    font-size: 70px;
+    text-transform: capitalize;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    
+}
+.animate {
+    animation-name: display;
+    animation-duration: .2s;
+    animation-delay: 0s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+}
+
+@keyframes display {
+    0%{
+        transform: scale(10%);
+    }
+    80% {
+        transform: scale(150%);
+    }
+    100% {
+        transform: scale(100%);
+    }
+}
+.rotate {
+    animation-name: rotate;
+    animation-duration: .2s;
+    animation-delay: 0s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+}
+@keyframes rotate {
+    from{
+        transform: rotate(0) scale(0%);
+        
+    }
+    to {
+        transform: rotate(360deg) scale(100%);
+    }
+}
